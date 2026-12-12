@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/flip-privacy" },
 };
 
-const lastUpdated = "3 September 2026";
+const lastUpdated = "12 December 2026";
 
 export default function FlipPrivacyPage() {
   return (
@@ -42,6 +42,11 @@ export default function FlipPrivacyPage() {
           <li>
             If Flip Pro iCloud Backup is on, custom photos, saved AI faces, and settings can also
             upload to your iCloud. See iCloud Backup below.
+          </li>
+          <li>
+            If you share a coin, its link can include both labels, the coin design and the
+            backdrop. Anyone with the link can read the labels. Photo and AI coins share
+            as images through the destination you choose.
           </li>
           <li>
             Flip uses Apple&rsquo;s <code className="font-mono text-zinc-300">SecRandomCopyBytes</code>{" "}
@@ -85,24 +90,47 @@ export default function FlipPrivacyPage() {
       <section className="mt-16">
         <h2 className="text-2xl font-bold text-zinc-50">AI Generate (Flip Pro)</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-zinc-400">
-          <li>Optional. Limited to 2 generations per Apple-account day.</li>
           <li>
-            The app sends your short prompt plus a StoreKit 2 signed transaction to{" "}
-            <code className="font-mono text-zinc-300">https://flip-api.aseemkishore.com</code> so we
-            can verify Pro status and generate a coin-face image.
+            AI coin faces are optional with Flip Pro. Starting in version 2.0, the first time you
+            open the full app on a device, Flip asks whether you want to allow AI coin creation.
+            If you decline, you can still flip coins and use your existing designs under the
+            usual Pro terms. You cannot generate new AI faces while permission is off.
           </li>
           <li>
-            The server checks a local safety list and OpenAI moderation, then calls OpenAI image
-            generation. Blocked or failed generations are not counted against the daily cap.
+            To change your choice, open Customize (the gear) → AI Faces → AI Privacy. Choose
+            Allow or Don’t Allow. When permission is off, you can also tap Turn on AI faces, then
+            Allow. Flip saves your choice locally, outside Flip’s iCloud backup. Changing it
+            never starts a generation. Turning it off prevents future requests and cannot recall
+            a request already sent.
           </li>
           <li>
-            We do not put an OpenAI API key in the app. Prompts that look like celebrity, adult, or
-            other disallowed content are rejected.
+            When you tap Generate, Flip sends your theme text and a signed Apple purchase record
+            to flip-api.aseemkishore.com. That server verifies Pro access. It sends the themes to
+            OpenAI for safety checks, artwork and coin names. Flip sends neither your purchase
+            record nor your photos to OpenAI. Please leave personal details out of your themes.
           </li>
           <li>
-            Generated images are returned to the device for use as coin faces. We do not sell this
-            data. Saved generated faces may also sync via iCloud Backup if Pro backup is on (see
-            above).
+            Flip allows two successful generations per day, resetting at midnight in New York. To
+            enforce this limit, our server saves the purchase transaction ID, day and usage
+            count. It drops older days from the usage file on the next successful generation
+            after the day changes. Blocked and failed generations do not use this allowance.
+          </li>
+          <li>
+            Our generation service does not save theme text or artwork in the usage file. OpenAI
+            may keep prompts and results in abuse monitoring logs for up to 30 days by default.
+            Legal or safety requirements may extend this period. See{" "}
+            <a
+              href="https://developers.openai.com/api/docs/guides/your-data/"
+              className="text-blue-400 hover:text-blue-300"
+            >
+              OpenAI’s API data controls
+            </a>.
+          </li>
+          <li>
+            Flip returns generated images to your device. Saved pairs may sync to your private
+            iCloud account if Pro backup is on. Turning off AI generation leaves saved
+            designs and backup settings unchanged. For privacy or deletion requests, use the
+            contact details below.
           </li>
         </ul>
       </section>
@@ -112,7 +140,7 @@ export default function FlipPrivacyPage() {
         <ul className="mt-4 list-disc space-y-3 pl-5 text-zinc-400">
           <li>
             No account system, no advertising ID collection for ads, no third-party analytics SDK
-            in v1.
+            in Flip.
           </li>
           <li>Flip is not a brokerage and does not place trades.</li>
           <li>We do not sell personal information.</li>
@@ -130,7 +158,7 @@ export default function FlipPrivacyPage() {
       <section className="mt-16">
         <h2 className="text-2xl font-bold text-zinc-50">Contact</h2>
         <p className="mt-4 text-zinc-400">
-          Questions:{" "}
+          For privacy questions or requests, email{" "}
           <a
             href="mailto:legal@akinternetconsulting.com"
             className="text-blue-400 hover:text-blue-300"
