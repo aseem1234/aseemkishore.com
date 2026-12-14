@@ -10,7 +10,7 @@ import {
   writeWithFallback,
 } from "../src/lib/together";
 
-const PRIMARY = "Qwen/Qwen3.7-Max";
+const PRIMARY = "Qwen/Qwen4-Max";
 const DIRECT_FALLBACK = "zai-org/GLM-5.2";
 
 function jsonCompletion(content: string, model: string): Response {

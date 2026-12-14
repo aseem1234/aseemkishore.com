@@ -30,11 +30,11 @@ Vercel auto-deploys from `main` on every push, so all work goes through a branch
 
 ## AI continuity
 
-Tweet scoring normally calls Together directly: `Qwen/Qwen3.7-Max`, then
+Tweet scoring normally calls Together directly: `Qwen/Qwen4-Max`, then
 `zai-org/GLM-5.2`. The optional Vercel AI Gateway leg is a final fallback after
 both direct attempts fail with an eligible provider, quota, rate-limit, 5xx, or
 transport failure. It maps the current writer exactly to
-`alibaba/qwen3.7-max`; ordinary validation failures do not fail over.
+`alibaba/qwen4-max`; ordinary validation failures do not fail over.
 
 The Gateway path is inert unless both controls are exact:
 

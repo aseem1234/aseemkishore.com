@@ -6,7 +6,7 @@ import { getVercelOidcToken } from "@vercel/oidc";
 const API_URL = "https://api.together.xyz/v1/chat/completions";
 export const GATEWAY_API_URL =
   "https://ai-gateway.vercel.sh/v1/chat/completions";
-export const GATEWAY_MODEL = "alibaba/qwen3.7-max";
+export const GATEWAY_MODEL = "alibaba/qwen4-max";
 const GATEWAY_PROVIDER = "alibaba";
 
 const NO_THINKING = {
@@ -34,12 +34,12 @@ const GATEWAY_PRIVACY_OPTIONS = Object.freeze({
 const streamOnly = new Set<string>();
 const rejectsTemplateKwargs = new Set<string>();
 
-export const WRITER = process.env.WRITER_MODEL || "Qwen/Qwen3.7-Max";
+export const WRITER = process.env.WRITER_MODEL || "Qwen/Qwen4-Max";
 export const WRITER_FALLBACK =
   process.env.WRITER_FALLBACK_MODEL || "zai-org/GLM-5.2";
 
 const MODEL_HINTS: Record<string, { stream?: boolean }> = {
-  "Qwen/Qwen3.7-Max": { stream: true },
+  "Qwen/Qwen4-Max": { stream: true },
 };
 
 export function configFor(id: string) {
@@ -644,7 +644,7 @@ export async function writeWithFallback(args: {
   const mode = gatewayMode(env);
   const gatewayConfigured =
     !args.model &&
-    primary === "Qwen/Qwen3.7-Max" &&
+    primary === "Qwen/Qwen4-Max" &&
     mode !== "off" &&
     isGatewayQualified(env) &&
     args.gatewayTrustedServerContext === true;
