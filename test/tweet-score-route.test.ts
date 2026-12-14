@@ -14,7 +14,7 @@ test("client fields cannot select Gateway trust, model, auth, or routing", async
         ok: true,
         content: '{"score":80,"verdict":"Works","roast":"Fine","fixes":["Ship"]}',
         error: null,
-        model: "Qwen/Qwen3.7-Max",
+        model: "Qwen/Qwen4-Max",
         usedFallback: false,
       };
     },
