@@ -15,7 +15,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/blob": "^2.8.2",
     "@vercel/oidc": "3.8.4",
-    "next": "16.1.6",
+    "next": "16.5.3",
     "openai": "^6.46.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -30,7 +30,7 @@
     "@types/sanitize-html": "^2.16.2",
     "@types/sharp": "^0.31.1",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "tsx": "4.23.12",
     "typescript": "^5"
