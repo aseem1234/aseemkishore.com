@@ -29,8 +29,8 @@ export default function Channels({ youtube: { channels, needs, counted_on } }: {
                 <p className="first-letter:uppercase">{channel.text}</p>
                 {channel.income ? (
                   <p>
-                    {usd(channel.income.amount)} from ads in the 30 days to {shortDay(channel.income.last_day)}. This is not part of the
-                    total above.
+                    {usd(channel.income.amount)} estimated income in the 30 days to {shortDay(channel.income.last_day)}. This is not
+                    part of the total above.
                   </p>
                 ) : null}
               </div>

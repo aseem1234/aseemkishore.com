@@ -29,7 +29,7 @@ export interface Headline {
 
 export function headline(answer: Answer): Headline {
   if (answer.state === "not_connected") {
-    return only("Not connected yet", "The address and the key of the revenue system are missing in the settings of this site.");
+    return only("Not connected yet", "GROWTH_DASHBOARD_URL and GROWTH_DASHBOARD_KEY both have to be in the settings of this site.");
   }
   if (answer.state === "silent") {
     return only("No figures right now", `The revenue system gave no usable answer. ${answer.why}`);

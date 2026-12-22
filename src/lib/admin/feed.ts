@@ -27,10 +27,11 @@ const moment: Check<string> = (value, at) =>
     ? value
     : refuse(at, "a point in time");
 
-const day: Check<string> = (value, at) =>
-  typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
-    ? value
-    : refuse(at, "a day");
+/** `Date.parse` takes February 30 for March 2, so the way back has to give the same day. */
+const isDay = (value: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
+
+const day: Check<string> = (value, at) => (typeof value === "string" && isDay(value) ? value : refuse(at, "a day"));
 
 const oneOf =
   <T extends string>(...allowed: T[]): Check<T> =>
@@ -208,6 +209,8 @@ export async function loadFeed(settings: Settings, ask: typeof fetch = fetch): P
   const address = settings.GROWTH_DASHBOARD_URL?.trim();
   const key = settings.GROWTH_DASHBOARD_KEY?.trim();
   if (!address || !key) return { state: "not_connected" };
+  // The key and the figures only travel encrypted, except to a test server on the same computer.
+  if (!/^https:\/\/|^http:\/\/localhost[:/]/.test(address)) return silent("GROWTH_DASHBOARD_URL has to begin with https://.");
   try {
     const response = await ask(address, {
       headers: { authorization: `Bearer ${key}` },

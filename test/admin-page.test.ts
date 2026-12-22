@@ -99,6 +99,7 @@ test("one field that does not fit makes the whole answer unusable, and the error
     [answer({ report: undefined }), /answer\.report/],
     [answer({ history: [{ last_day: "2030-02-11", revenue: 1100, ads: "0", deals: "0", complete: true }] }), /history\[0\]\.revenue/],
     [answer({ history: [{ last_day: "2030-13-11", revenue: "0", ads: "0", deals: "0", complete: true }] }), /history\[0\]\.last_day/],
+    [answer({ history: [{ last_day: "2030-02-30", revenue: "0", ads: "0", deals: "0", complete: true }] }), /history\[0\]\.last_day/],
     [answer({}, { window: { ...month, revenue: "1,100" } }), /window\.revenue/],
     [answer({}, { window: { ...month, orders: -1 } }), /window\.orders/],
     [answer({}, { window: { ...month, sites: [{ ...site, ads_state: "maybe" }] } }), /sites\[0\]\.ads_state/],
@@ -146,6 +147,10 @@ test("whatever goes wrong is said in words, never shown as zero, and the key is 
   const never = (async () => assert.fail("asked without settings")) as unknown as typeof fetch;
   assert.deepEqual(await loadFeed({}, never), { state: "not_connected" });
   assert.deepEqual(await loadFeed({ ...settings, GROWTH_DASHBOARD_KEY: " " }, never), { state: "not_connected" });
+  for (const address of ["http://revenue.test/feed", "http://localhost.revenue.test/feed", "revenue.test"]) {
+    const refused = await loadFeed({ ...settings, GROWTH_DASHBOARD_URL: address }, never);
+    assert.match(headline(refused).lines.join(" "), /has to begin with https/);
+  }
   const cases: [typeof fetch, RegExp][] = [
     [replies({ ok: false }, 401), /refused the key/],
     [replies({ ok: false }, 503), /error 503/],

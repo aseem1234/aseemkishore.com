@@ -36,7 +36,7 @@ Vercel auto-deploys from `main` on every push, so all work goes through a branch
 1. `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` of the Clerk application that the other dashboards use, and `ADMIN_USER_IDS`, the user ids that may open the page, separated by commas. Until all three are set, nobody gets in and the page says "Not set up yet".
 2. `GROWTH_DASHBOARD_URL` and `GROWTH_DASHBOARD_KEY`. Until both are set, the page opens and says "Not connected yet". The key has to be the same on both sides.
 
-To lock everybody out, remove `ADMIN_USER_IDS` and deploy again.
+To lock everybody out, remove `ADMIN_USER_IDS` and deploy again. On your own computer, open the page at `localhost`: at `127.0.0.1` the sign-in only sends you round in circles.
 
 ## AI continuity
 
