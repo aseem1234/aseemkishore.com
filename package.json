@@ -12,6 +12,7 @@
     "thoughts:media": "node scripts/upload-thoughts-media.mjs"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.15.3",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/blob": "^2.8.2",
     "@vercel/oidc": "3.8.4",

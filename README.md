@@ -11,8 +11,9 @@ Agent operating manual: `CLAUDE.md`. Cross-tool ground rules: `AGENTS.md`.
 - **Tools** — `/tools`:
   - **Tweet Flops-o-Meter** (`/tools/tweet-score`): client UI + `POST /api/tools/tweet-score` (Together.ai writer) + `POST /api/tools/share-card` (OpenAI GPT Image 2.5 Flare background with GPT Image 2 fallback, `sharp` overlay). Per-IP rate limits, 20/h and 10/h.
   - **Flip** (`/tools/flip`, press kit at `/tools/flip/press`, privacy policy at `/flip-privacy`, shared-coin Universal Link / App Clip landing at `/c`, Open Graph card generator at `GET /api/tools/flip-og`, and `public/.well-known/apple-app-site-association`): pages and deep-link support for the Flip iPhone coin-flip app from AK Internet Consulting. Pricing copy mirrors StoreKit (yearly $0.99 with a 1-month intro, lifetime $4.99).
+- **Private page** — `/admin` shows the revenue of the publications to its owner (see [Private page](#private-page)).
 
-Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, hosted on Vercel. Vercel Blob stores Thoughts content and media. No user accounts.
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, hosted on Vercel. Vercel Blob stores Thoughts content and media. The public site has no user accounts.
 
 ## Getting started
 
@@ -27,6 +28,15 @@ Checks: `npm run build` (also the typecheck), `npm run lint`, `npm test` (hermet
 ## Deployment
 
 Vercel auto-deploys from `main` on every push, so all work goes through a branch and a PR. `vercel.json` schedules one cron, `GET /api/gateway-canary` at 11:17 UTC daily; it is a no-op unless armed (below).
+
+## Private page
+
+`/admin` reads one stored answer from the owner's revenue system on each visit and keeps nothing. `src/proxy.ts` stands in front of everything below `/admin`, and the page checks the account a second time. Setup, followed by a new deployment:
+
+1. `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` of the Clerk application that the other dashboards use, and `ADMIN_USER_IDS`, the user ids that may open the page, separated by commas. Until all three are set, nobody gets in and the page says "Not set up yet".
+2. `GROWTH_DASHBOARD_URL` and `GROWTH_DASHBOARD_KEY`. Until both are set, the page opens and says "Not connected yet". The key has to be the same on both sides.
+
+To lock everybody out, remove `ADMIN_USER_IDS` and deploy again. On your own computer, open the page at `localhost`: at `127.0.0.1` the sign-in only sends you round in circles.
 
 ## AI continuity
 
